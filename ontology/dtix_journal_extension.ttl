@@ -1,0 +1,20 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dtix:JournalExtension a owl:Ontology ;
+    owl:imports <https://example.org/dtix#BPOCCore> ;
+    dtix:schemaVersion "1.0.0" .
+
+dtix:partOfAsset a owl:ObjectProperty ;
+    rdfs:domain dtix:Asset ;
+    rdfs:range dtix:Asset ;
+    rdfs:comment "Identifies the parent asset of a component asset." .
+
+dtix:confidence a owl:DatatypeProperty ; rdfs:domain dtix:InformationItem .
+dtix:modelIdentifier a owl:DatatypeProperty ; rdfs:domain dtix:InformationItem .
+dtix:modelVersion a owl:DatatypeProperty ; rdfs:domain dtix:InformationItem .
+dtix:sourceContextJson a owl:DatatypeProperty ; rdfs:domain dtix:InformationItem .
+dtix:originalRulValue a owl:DatatypeProperty ; rdfs:domain dtix:QuantityValue .
+dtix:originalRulUnit a owl:DatatypeProperty ; rdfs:domain dtix:QuantityValue .
+dtix:temporalRole a owl:DatatypeProperty ; rdfs:domain dtix:TemporalContext .

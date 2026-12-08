@@ -1,0 +1,24 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix qudt: <http://qudt.org/vocab/unit/> .
+
+dtix:JournalRULItemShape a sh:NodeShape ;
+    sh:targetClass dtix:InformationItem ;
+    sh:property [ sh:path dtix:informationConcept ; sh:hasValue dtix:RemainingUsefulLife ; sh:minCount 1 ] ;
+    sh:property [ sh:path dtix:aboutAsset ; sh:minCount 1 ; sh:class dtix:Asset ] ;
+    sh:property [ sh:path dtix:hasValue ; sh:minCount 1 ; sh:class dtix:QuantityValue ] ;
+    sh:property [ sh:path dtix:hasProvenance ; sh:minCount 1 ; sh:class dtix:Provenance ] ;
+    sh:property [ sh:path dtix:hasTemporalContext ; sh:minCount 2 ; sh:class dtix:TemporalContext ] .
+
+dtix:JournalQuantityShape a sh:NodeShape ;
+    sh:targetClass dtix:QuantityValue ;
+    sh:property [ sh:path dtix:numericValue ; sh:minCount 1 ; sh:datatype <http://www.w3.org/2001/XMLSchema#decimal> ] ;
+    sh:property [ sh:path dtix:unit ; sh:hasValue qudt:HR ; sh:minCount 1 ] .
+
+dtix:JournalTemporalShape a sh:NodeShape ;
+    sh:targetClass dtix:TemporalContext ;
+    sh:property [ sh:path dtix:temporalRole ; sh:minCount 1 ; sh:in ( "observedAt" "generatedAt" ) ] ;
+    sh:property [ sh:path dtix:timestamp ; sh:minCount 1 ; sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] .
+
+dtix:JournalProvenanceShape a sh:NodeShape ;
+    sh:targetClass dtix:Provenance .

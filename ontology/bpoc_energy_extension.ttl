@@ -1,0 +1,10 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+dtix:BPOCEnergyExtension a owl:Ontology ;
+    owl:imports <https://example.org/dtix#BPOCCore> ;
+    dtix:schemaVersion "1.1" .
+
+dtix:EnergyConsumption a dtix:InformationConcept .
+dtix:Meter a owl:Class .
+dtix:measuredBy a owl:ObjectProperty .

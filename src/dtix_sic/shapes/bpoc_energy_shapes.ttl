@@ -1,0 +1,16 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix qudt: <http://qudt.org/vocab/unit/> .
+
+dtix:EnergyInformationShape a sh:NodeShape ;
+    sh:targetClass dtix:InformationItem ;
+    sh:property [ sh:path dtix:informationConcept ; sh:hasValue dtix:EnergyConsumption ; sh:minCount 1 ; sh:message "Energy information concept is required." ] ;
+    sh:property [ sh:path dtix:informationType ; sh:hasValue "acquired" ; sh:minCount 1 ; sh:message "Energy information type must be acquired." ] ;
+    sh:property [ sh:path dtix:hasValue ; sh:minCount 1 ; sh:class dtix:QuantityValue ; sh:message "Energy quantity value is required." ] ;
+    sh:property [ sh:path dtix:hasProvenance ; sh:minCount 1 ; sh:message "Energy provenance is required." ] ;
+    sh:property [ sh:path dtix:hasTemporalContext ; sh:minCount 1 ; sh:message "Energy timestamp is required." ] .
+
+dtix:EnergyQuantityShape a sh:NodeShape ;
+    sh:targetClass dtix:QuantityValue ;
+    sh:property [ sh:path dtix:numericValue ; sh:minCount 1 ; sh:minInclusive 0 ; sh:message "Energy value must be non-negative." ] ;
+    sh:property [ sh:path dtix:unit ; sh:minCount 1 ; sh:hasValue qudt:KiloW-HR ; sh:message "Energy unit must be QUDT KiloW-HR." ] .

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dtix-sic"
+version = "0.4.0"
+description = "Functional DTIX-A Semantic Information Contract validation library"
+requires-python = ">=3.9"
+dependencies = ["rdflib>=7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyshacl>=0.25"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dtix_sic = ["contracts/*.json", "shapes/*.ttl", "journal/shapes/*.ttl"]

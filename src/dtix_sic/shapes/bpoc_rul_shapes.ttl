@@ -1,0 +1,14 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix qudt: <http://qudt.org/vocab/unit/> .
+
+dtix:RULInformationShape a sh:NodeShape ;
+    sh:targetClass dtix:InformationItem ;
+    sh:property [ sh:path dtix:informationConcept ; sh:hasValue dtix:RemainingUsefulLife ; sh:minCount 1 ; sh:message "RUL information concept is required." ] ;
+    sh:property [ sh:path dtix:informationType ; sh:hasValue "computed" ; sh:minCount 1 ; sh:message "RUL information type must be computed." ] ;
+    sh:property [ sh:path dtix:hasValue ; sh:minCount 1 ; sh:class dtix:QuantityValue ; sh:message "RUL quantity value is required." ] .
+
+dtix:RULQuantityShape a sh:NodeShape ;
+    sh:targetClass dtix:QuantityValue ;
+    sh:property [ sh:path dtix:numericValue ; sh:minCount 1 ; sh:minExclusive 0 ; sh:message "RUL value must be positive." ] ;
+    sh:property [ sh:path dtix:unit ; sh:minCount 1 ; sh:hasValue qudt:HR ; sh:message "RUL unit must be explicitly hours." ] .

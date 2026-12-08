@@ -1,0 +1,25 @@
+@prefix dtix: <https://example.org/dtix#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dtix:BPOCCore a owl:Ontology ; dtix:schemaVersion "1.0" .
+
+dtix:Asset a owl:Class .
+dtix:InformationItem a owl:Class .
+dtix:InformationConcept a owl:Class .
+dtix:QuantityValue a owl:Class .
+dtix:Provenance a owl:Class .
+dtix:TemporalContext a owl:Class .
+dtix:RemainingUsefulLife a dtix:InformationConcept .
+
+dtix:assetIdentifier a owl:DatatypeProperty ; rdfs:domain dtix:Asset .
+dtix:informationType a owl:DatatypeProperty ; rdfs:domain dtix:InformationItem .
+dtix:informationConcept a owl:ObjectProperty ; rdfs:domain dtix:InformationItem .
+dtix:aboutAsset a owl:ObjectProperty ; rdfs:domain dtix:InformationItem .
+dtix:hasValue a owl:ObjectProperty ; rdfs:domain dtix:InformationItem .
+dtix:numericValue a owl:DatatypeProperty ; rdfs:domain dtix:QuantityValue .
+dtix:unit a owl:ObjectProperty ; rdfs:domain dtix:QuantityValue .
+dtix:hasProvenance a owl:ObjectProperty ; rdfs:domain dtix:InformationItem .
+dtix:provenanceIdentifier a owl:DatatypeProperty ; rdfs:domain dtix:Provenance .
+dtix:hasTemporalContext a owl:ObjectProperty ; rdfs:domain dtix:InformationItem .
+dtix:timestamp a owl:DatatypeProperty ; rdfs:domain dtix:TemporalContext .
